@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приглашение на свадьбу</title>
+    <!-- Подключаем шрифты и библиотеку анимаций при скролле -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Montserrat', sans-serif; background-color: #f9f7f5; color: #4a4a4a; text-align: center; overflow-x: hidden; }
+        h1, h2, .seal-text { font-family: 'Cormorant Garamond', serif; }
+
+        /* Экран с конвертом */
+        .envelope-wrapper {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #e8ece9;
+            transition: opacity 1s ease, visibility 1s;
+        }
+
+        .envelope {
+            width: 280px;
+            height: 180px;
+            background: #d4ded7;
+            position: relative;
+            border-radius: 4px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Сургучная печать */
+        .wax-seal {
+            width: 70px;
+            height: 70px;
+            background: #a33b3b;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 22px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            z-index: 2;
+        }
+
+        .envelope:hover .wax-seal { transform: scale(1.1); }
+        .click-hint { margin-top: 20px; font-size: 14px; color: #7a8b7e; letter-spacing: 1px; }
+
+        /* Основной контент сайта */
+        .main-content { display: none; opacity: 0; transition: opacity 1s ease; }
+        .main-content.active { display: block; opacity: 1; }
+
+        section { padding: 60px 20px; max-width: 600px; margin: 0 auto; }
+        .names { font-size: 42px; margin-bottom: 10px; color: #2c3e35; }
+        .date { font-size: 18px; letter-spacing: 2px; color: #7a8b7e; margin-bottom: 30px; }
+
+        /* Карта */
+        .map-container { width: 100%; height: 350px; border-radius: 12px; overflow: hidden; margin-top: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+        iframe { width: 100%; height: 100%; border: 0; }
+
+        /* Форма */
+        form { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+        input, select, button {
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 15px;
+        }
+        button { background: #5a7062; color: white; border: none; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #45554a; }
+    </style>
+</head>
+<body>
+
+    <!-- СЕКЦИЯ 1: Конверт с печатью -->
+    <div class="envelope-wrapper" id="envelopeScreen">
+        <div class="envelope" onclick="openEnvelope()">
+            <div class="wax-seal">A&amp;B</div>
+        </div>
+        <p class="click-hint">Нажмите на печать, чтобы открыть</p>
+    </div>
+
+    <!-- СЕКЦИЯ 2: Основная страница -->
+    <div class="main-content" id="mainContent">
+        
+        <section data-aos="fade-up">
+            <h1 class="names">Александр &amp; Анна</h1>
+            <p class="date">12.09.2026</p>
+            <p>Мы будем счастливы разделить с вами этот особенный день!</p>
+        </section>
+
+        <!-- Карта локации -->
+        <section data-aos="fade-up">
+            <h2>Локация</h2>
+            <p>Ждем вас по адресу: ул. Примерная, д. 10</p>
+            <div class="map-container">
+                <!-- Замените ссылку ниже на iframe вашей карты из Google/Яндекс -->
+                <iframe src="https://maps.google.com/maps?q=Baku&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+            </div>
+        </section>
+
+        <!-- Форма RSVP (бесплатная отправка через Web3Forms) -->
+        <section data-aos="fade-up">
+            <h2>Подтверждение присутствия</h2>
+            <form action="https://api.web3forms.com/submit" method="POST">
+                <!-- Вставьте ваш бесплатный ключ от Web3Forms в value ниже -->
+                <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+                
+                <input type="text" name="name" placeholder="Ваше имя и фамилия" required>
+                <select name="attendance">
+                    <option value="yes">Я обязательно приду</option>
+                    <option value="plus_one">Приду с парой</option>
+                    <option value="no">К сожалению, не смогу</option>
+                </select>
+                <button type="submit">Отправить ответ</button>
+            </form>
+        </section>
+
+    </div>
+
+    <!-- Скрипты для анимации и работы конверта -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        function openEnvelope() {
+            const envelope = id => document.getElementById(id);
+            envelope('envelopeScreen').style.opacity = '0';
+            
+            setTimeout(() => {
+                envelope('envelopeScreen').style.display = 'none';
+                envelope('mainContent').classList.add('active');
+                AOS.init({ duration: 1000 }); // Запуск плавного появления блоков
+            }, 800);
+        }
+    </script>
+</body>
+</html>
